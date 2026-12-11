@@ -1,0 +1,58 @@
+[
+  {
+    "id": "IT-001",
+    "device": "PC-001",
+    "status": "open",
+    "priority": "high",
+    "issue": "VPN"
+  },
+  {
+    "id": "IT-002",
+    "device": "PC-002",
+    "status": "closed",
+    "priority": "medium",
+    "issue": "Email"
+  },
+  {
+    "id": "IT-003",
+    "device": "PC-003",
+    "status": "open",
+    "priority": "low",
+    "issue": "Printer"
+  },
+  {
+    "id": "IT-004",
+    "device": "PC-004",
+    "status": "closed",
+    "priority": "high",
+    "issue": "WiFi"
+  },
+  {
+    "id": "IT-005",
+    "device": "PC-005",
+    "status": "open",
+    "priority": "medium",
+    "issue": "VPN"
+  },
+  {
+    "id": "IT-006",
+    "device": "PC-006",
+    "status": "closed",
+    "priority": "low",
+    "issue": "Email"
+  },
+  {
+    "id": "IT-007",
+    "device": "PC-007",
+    "status": "open",
+    "priority": "high",
+    "issue": "Printer"
+  },
+  {
+    "id": "IT-008",
+    "device": "PC-008",
+    "status": "closed",
+    "priority": "medium",
+    "issue": "WiFi"
+  }
+]
