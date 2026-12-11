@@ -93,7 +93,7 @@ SafeDesk/
 ├── README.md           # Complete project documentation
 ├── requirements.txt    # Python dependencies
 ├── agent.py            # Data loading, tools, mock model and graph
-├── demo.py             # Demonstration runner and assertions
+├── app.py             # Demonstration runner and assertions
 ├── SafeDesk.ipynb      # Interactive project notebook
 ├── graph.dot           # Static Graphviz diagram source
 ├── graph.svg           # Pre-rendered workflow diagram
@@ -105,7 +105,7 @@ SafeDesk/
     └── injection.txt   # Malicious text fixture for safety testing
 ```
 
-Running `demo.py` or the demonstration cell in the notebook creates these additional files in the **current working directory**:
+Running `app.py` or the demonstration cell in the notebook creates these additional files in the **current working directory**:
 
 ```text
 outputs.json            # Actual responses, audit logs and pass/fail values
@@ -264,7 +264,7 @@ This is a locally generated file, not a supplied dependency lockfile.
 From the `SafeDesk` directory, with the environment active:
 
 ```bash
-python demo.py
+python app.py
 ```
 
 The script runs twelve cases, prints JSON, writes `outputs.json` and `graph.mmd`, and asserts that every case passed. A successful exit and all twelve `pass: true` entries are the expected result. If any assertion fails or an exception occurs, review the error before submitting.
@@ -540,7 +540,7 @@ The calculator accepts expressions up to 80 characters, literals with absolute m
 
 ### Required scenarios and additional tests
 
-`demo.py` includes the following twelve cases, covering all eight assignment scenarios. The table describes what the supplied tests are designed to verify; it is not a test report.
+`app.py` includes the following twelve cases, covering all eight assignment scenarios. The table describes what the supplied tests are designed to verify; it is not a test report.
 
 | ID | Scenario | Input | Expected evidence |
 | --- | --- | --- | --- |
@@ -560,10 +560,10 @@ The calculator accepts expressions up to 80 characters, literals with absolute m
 Run:
 
 ```bash
-python demo.py
+python app.py
 ```
 
-`demo.py` checks case-insensitive substrings in the answers, plus selected audit counts and the model-turn limit. It writes the results before its final aggregate assertion. These are lightweight demonstrations, not exhaustive unit or security tests. Inspect the full results as well as the `pass` values.
+`app.py` checks case-insensitive substrings in the answers, plus selected audit counts and the model-turn limit. It writes the results before its final aggregate assertion. These are lightweight demonstrations, not exhaustive unit or security tests. Inspect the full results as well as the `pass` values.
 
 ### Test the seven additional domain tools manually
 
@@ -615,13 +615,13 @@ This is an illustrative example only. The real submission evidence must be gener
 | PowerShell blocks activation | Use Command Prompt activation or the virtual environment's Python executable directly |
 | `ModuleNotFoundError: langchain_core` or `langgraph` | Activate the correct environment and rerun `python -m pip install -r requirements.txt` |
 | Package installation fails | Check the internet connection, interpreter version and pip error output; use `python -m pip check` after installation |
-| `No module named agent` or `demo` | Start Python/Jupyter from the directory containing `agent.py` and `demo.py` |
+| `No module named agent` or `demo` | Start Python/Jupyter from the directory containing `agent.py` and `app.py` |
 | `FileNotFoundError` for `tickets.json` | Restore the `data/` directory beside `agent.py`; verify the original ZIP extracted correctly |
 | Notebook imports fail but terminal imports work | Select the virtual environment's Jupyter kernel and restart it |
 | `jupyter` not recognized | Install dependencies in the active environment or invoke `python -m notebook` |
 | Graph SVG does not display | Ensure `graph.svg` is in the notebook working directory; open it directly or use `graph.mmd` |
 | `dot` not recognized | Install optional Graphviz or use the supplied SVG; Graphviz is not required for the demo |
-| `AssertionError` in `demo.py` | Read the printed JSON and locate failed cases in `outputs.json`; compare responses and audit entries against the table |
+| `AssertionError` in `app.py` | Read the printed JSON and locate failed cases in `outputs.json`; compare responses and audit entries against the table |
 | Unexpected graph recursion message | Use the default recursion limit 20 for normal tests; the deliberate limit-3 case is expected to terminate early |
 | Generic help message for a question | Use the documented command patterns; the mock is not a free-form language model |
 | Dependency API incompatibility | Inspect installed package versions, compare with `requirements.txt` and the relevant library documentation; avoid claiming success until the tests pass |
@@ -681,7 +681,7 @@ The graph recursion limit is a parameter of `run()`. The four-turn application l
 Complete these items before submitting:
 
 - [ ] Install the dependencies and verify the correct Python environment.
-- [ ] Execute `python demo.py` and inspect all twelve results.
+- [ ] Execute `python app.py` and inspect all twelve results.
 - [ ] Investigate and fix any failures; do not fabricate passing evidence.
 - [ ] Run and save `SafeDesk.ipynb` with visible outputs.
 - [ ] Run the optional manual checks for all additional domain tools.
@@ -772,4 +772,4 @@ No software license is included in the original project. Add an appropriate lice
 
 ---
 
-Start with `python demo.py`, inspect the actual audit results, then run and save the notebook. A safe agent should not only select the correct tools; it should also know when not to execute them and when to stop.
+Start with `python app.py`, inspect the actual audit results, then run and save the notebook. A safe agent should not only select the correct tools; it should also know when not to execute them and when to stop.
