@@ -1,0 +1,29 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	input_guard(input_guard)
+	agent(agent)
+	gate(gate)
+	tools(tools<hr/><small><em>__tools = record_lookup, document_search, calculate, list_tickets, ticket_summary, sla_status, asset_lookup, service_status, contact_team, estimate_resolution</em></small>)
+	screen(screen)
+	fallback(fallback)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> input_guard;
+	agent -. &nbsp;end&nbsp; .-> __end__;
+	agent -.-> fallback;
+	agent -.-> gate;
+	gate -.-> fallback;
+	gate -. &nbsp;continue&nbsp; .-> tools;
+	input_guard -. &nbsp;continue&nbsp; .-> agent;
+	input_guard -.-> fallback;
+	screen -. &nbsp;continue&nbsp; .-> agent;
+	screen -.-> fallback;
+	tools --> screen;
+	fallback --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

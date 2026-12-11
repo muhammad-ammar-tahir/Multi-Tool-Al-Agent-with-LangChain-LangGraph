@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ASSET-101",
+    "type": "Workstation",
+    "platform": "Windows 11",
+    "assigned_team": "network"
+  },
+  {
+    "id": "ASSET-102",
+    "type": "Laptop",
+    "platform": "Ubuntu 24.04",
+    "assigned_team": "applications"
+  },
+  {
+    "id": "ASSET-103",
+    "type": "Laptop",
+    "platform": "macOS",
+    "assigned_team": "identity"
+  },
+  {
+    "id": "ASSET-104",
+    "type": "Workstation",
+    "platform": "Windows 11",
+    "assigned_team": "hardware"
+  },
+  {
+    "id": "ASSET-105",
+    "type": "Laptop",
+    "platform": "Ubuntu 24.04",
+    "assigned_team": "network"
+  },
+  {
+    "id": "ASSET-106",
+    "type": "Laptop",
+    "platform": "macOS",
+    "assigned_team": "applications"
+  },
+  {
+    "id": "ASSET-107",
+    "type": "Workstation",
+    "platform": "Windows 11",
+    "assigned_team": "identity"
+  },
+  {
+    "id": "ASSET-108",
+    "type": "Laptop",
+    "platform": "Ubuntu 24.04",
+    "assigned_team": "hardware"
+  },
+  {
+    "id": "ASSET-109",
+    "type": "Laptop",
+    "platform": "macOS",
+    "assigned_team": "network"
+  },
+  {
+    "id": "ASSET-110",
+    "type": "Workstation",
+    "platform": "Windows 11",
+    "assigned_team": "applications"
+  }
+]

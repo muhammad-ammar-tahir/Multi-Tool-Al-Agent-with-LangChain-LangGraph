@@ -1,0 +1,5 @@
+..s.......                                                               [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_graph.py:2: could not import 'langgraph': No module named 'langgraph'
+SKIPPED [1] tests/test_api.py:18: LangGraph not installed
+9 passed, 2 skipped in 0.33s

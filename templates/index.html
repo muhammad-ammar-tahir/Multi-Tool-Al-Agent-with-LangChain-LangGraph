@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>{{ app_name }} · Agent workspace</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" defer></script>
+    <script src="/static/app.js" defer></script>
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased">
+    <div class="shell">
+        <aside class="sidebar flex flex-col">
+            <div class="brand">
+                <div class="logo">A<span>·</span></div>
+                <div><strong>Agent</strong><small>IT SERVICE DESK</small></div>
+            </div>
+            <div class="workspace"><span class="dot"></span> Local agent workspace</div>
+            <nav aria-label="Workspace navigation" class="nav">
+                <p>WORKSPACE</p><button data-page="chat" class="active"><span>◈</span> Agent chat</button><button
+                    data-page="demos"><span>▤</span> Safety lab</button><button data-page="tools"><span>⊞</span> Tool
+                    registry</button><button data-page="graph"><span>⤳</span> Workflow</button><button
+                    data-page="records"><span>▧</span> Sample records</button>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="security"><strong>◉ Read-only by design</strong>
+                    <p>Allowlisted tools. Bounded execution. No persistent chat history.</p>
+                </div><small>MODULE 07 / AI ENGINEERING</small>
+            </div>
+        </aside>
+        <main class="main">
+            <header class="topbar flex items-center justify-between">
+                <div>
+                    <p class="eyebrow">RELAY / WORKSPACE</p>
+                    <h1 id="pageTitle">Agent chat</h1>
+                </div>
+                <div class="model-pill"><span class="dot" id="connectionDot"></span><span
+                        id="modelLabel">Connecting…</span></div>
+            </header>
+            <div class="content">
+                <div id="notice" class="notice hidden" role="alert"></div>
+                <section id="page-chat" class="page">
+                    <div class="hero flex items-center justify-between">
+                        <div>
+                            <p class="eyebrow">SAFE MULTI-TOOL ASSISTANT</p>
+                            <h2>How can I help today?</h2>
+                            <p>Resolve IT questions, look up records and inspect every tool call. You stay in control.
+                            </p>
+                        </div>
+                        <div class="hero-mark" aria-hidden="true">✳</div>
+                    </div>
+                    <div class="metrics grid gap-3" id="metrics"></div>
+                    <div class="chat-grid grid gap-4">
+                        <div class="panel chat-panel bg-white rounded-xl">
+                            <div class="panel-head">
+                                <div>
+                                    <h3>Conversation</h3>
+                                    <p>Each request runs independently.</p>
+                                </div><button class="subtle" id="clearChat">Clear</button>
+                            </div>
+                            <div id="messages" class="messages" role="log" aria-live="polite">
+                                <div class="welcome">
+                                    <div class="welcome-icon">✳</div>
+                                    <h3>Meet your support agent</h3>
+                                    <p>Ask a question or choose a starting point.</p>
+                                    <div id="quickPrompts" class="quick"></div>
+                                </div>
+                            </div>
+                            <form id="chatForm" class="composer"><label for="message" class="sr-only">Your
+                                    message</label><textarea id="message" maxlength="2000" rows="2"
+                                    placeholder="Ask about a ticket, an SLA, or a knowledge article…"
+                                    required></textarea>
+                                <div class="compose-foot"><small>Only synthetic data · No credentials</small><button
+                                        type="submit" class="primary" id="send">Send message <span>↗</span></button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="panel trace-panel bg-white rounded-xl">
+                            <div class="panel-head">
+                                <div>
+                                    <h3>Execution inspector</h3>
+                                    <p>Latest request · live trace</p>
+                                </div><span class="tiny-tag" id="traceState">IDLE</span>
+                            </div>
+                            <div id="trace" class="trace">
+                                <div class="empty"><span>⌁</span>
+                                    <p>Tool calls and safety events appear here after a request.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="page-demos" class="page hidden">
+                    <div class="section-intro">
+                        <p class="eyebrow">ASSESSMENT / VALIDATION</p>
+                        <h2>Safety lab</h2>
+                        <p>Run reproducible local-model demonstrations, including isolated adversarial fixtures. Results
+                            are real workflow responses.</p>
+                    </div>
+                    <div id="scenarioGrid" class="scenario-grid grid gap-3"></div>
+                    <div class="panel demo-result">
+                        <div class="panel-head">
+                            <div>
+                                <h3>Demonstration result</h3>
+                                <p id="demoTitle">Select a scenario above.</p>
+                            </div>
+                        </div>
+                        <div id="demoOutput" class="trace"></div>
+                    </div>
+                </section>
+                <section id="page-tools" class="page hidden">
+                    <div class="section-intro">
+                        <p class="eyebrow">CAPABILITIES</p>
+                        <h2>Tool registry</h2>
+                        <p>Only the tools enabled by the backend allowlist are displayed.</p>
+                    </div>
+                    <div id="toolGrid" class="scenario-grid grid gap-3"></div>
+                </section>
+                <section id="page-graph" class="page hidden">
+                    <div class="section-intro">
+                        <p class="eyebrow">ORCHESTRATION</p>
+                        <h2>Agent workflow</h2>
+                        <p>StateGraph routing controls the model, tool execution and safe termination.</p>
+                    </div>
+                    <div class="panel graph-panel"><img src="/static/graph.svg"
+                            alt="Workflow diagram: start, input guard, agent, allowlist gate, ToolNode, screen, fallback, end">
+                        <details>
+                            <summary>Actual compiled Mermaid graph source</summary>
+                            <pre id="graphSource">Loading…</pre>
+                        </details>
+                    </div>
+                </section>
+                <section id="page-records" class="page hidden">
+                    <div class="section-intro">
+                        <p class="eyebrow">SYNTHETIC DATA</p>
+                        <h2>Support records</h2>
+                        <p>Read-only sample dataset loaded directly from JSON.</p>
+                    </div>
+                    <div class="panel table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ticket</th>
+                                    <th>Title</th>
+                                    <th>Team</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Elapsed hours</th>
+                                    <th>Asset</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recordRows"></tbody>
+                        </table>
+                    </div>
+                </section>
+                <footer>Relay · Module 7 educational project <span>Built with LangChain &amp; LangGraph</span></footer>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

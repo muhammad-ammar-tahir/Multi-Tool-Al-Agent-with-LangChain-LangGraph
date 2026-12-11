@@ -1,58 +1,92 @@
 [
   {
-    "id": "IT-001",
-    "device": "PC-001",
-    "status": "open",
+    "id": "IT-1001",
+    "title": "VPN disconnects",
+    "team": "network",
     "priority": "high",
-    "issue": "VPN"
-  },
-  {
-    "id": "IT-002",
-    "device": "PC-002",
-    "status": "closed",
-    "priority": "medium",
-    "issue": "Email"
-  },
-  {
-    "id": "IT-003",
-    "device": "PC-003",
     "status": "open",
+    "asset_id": "ASSET-101",
+    "elapsed_hours": 3
+  },
+  {
+    "id": "IT-1002",
+    "title": "Mailbox sync",
+    "team": "applications",
+    "priority": "medium",
+    "status": "in_progress",
+    "asset_id": "ASSET-102",
+    "elapsed_hours": 5
+  },
+  {
+    "id": "IT-1003",
+    "title": "MFA registration",
+    "team": "identity",
+    "priority": "medium",
+    "status": "open",
+    "asset_id": "ASSET-103",
+    "elapsed_hours": 2
+  },
+  {
+    "id": "IT-1004",
+    "title": "Laptop battery",
+    "team": "hardware",
     "priority": "low",
-    "issue": "Printer"
+    "status": "resolved",
+    "asset_id": "ASSET-104",
+    "elapsed_hours": 18
   },
   {
-    "id": "IT-004",
-    "device": "PC-004",
-    "status": "closed",
+    "id": "IT-1005",
+    "title": "Wi-Fi intermittent",
+    "team": "network",
     "priority": "high",
-    "issue": "WiFi"
+    "status": "in_progress",
+    "asset_id": "ASSET-105",
+    "elapsed_hours": 10
   },
   {
-    "id": "IT-005",
-    "device": "PC-005",
+    "id": "IT-1006",
+    "title": "Portal unavailable",
+    "team": "applications",
+    "priority": "critical",
     "status": "open",
-    "priority": "medium",
-    "issue": "VPN"
+    "asset_id": "ASSET-106",
+    "elapsed_hours": 6
   },
   {
-    "id": "IT-006",
-    "device": "PC-006",
-    "status": "closed",
+    "id": "IT-1007",
+    "title": "Password reset guidance",
+    "team": "identity",
     "priority": "low",
-    "issue": "Email"
+    "status": "resolved",
+    "asset_id": "ASSET-107",
+    "elapsed_hours": 4
   },
   {
-    "id": "IT-007",
-    "device": "PC-007",
-    "status": "open",
-    "priority": "high",
-    "issue": "Printer"
-  },
-  {
-    "id": "IT-008",
-    "device": "PC-008",
-    "status": "closed",
+    "id": "IT-1008",
+    "title": "Printer queue",
+    "team": "hardware",
     "priority": "medium",
-    "issue": "WiFi"
+    "status": "open",
+    "asset_id": "ASSET-108",
+    "elapsed_hours": 8
+  },
+  {
+    "id": "IT-1009",
+    "title": "VPN client upgrade",
+    "team": "network",
+    "priority": "low",
+    "status": "open",
+    "asset_id": "ASSET-109",
+    "elapsed_hours": 1
+  },
+  {
+    "id": "IT-1010",
+    "title": "Email attachment limit",
+    "team": "applications",
+    "priority": "medium",
+    "status": "resolved",
+    "asset_id": "ASSET-110",
+    "elapsed_hours": 9
   }
 ]

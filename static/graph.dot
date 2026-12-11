@@ -1,0 +1,17 @@
+digraph workflow {
+  graph [bgcolor="transparent", rankdir=TB, pad=0.25, nodesep=0.45, ranksep=0.45];
+  node [shape=box, style="rounded,filled", fillcolor="#e8efff", color="#9aadd1", fontname="Helvetica", fontsize=11, margin="0.18,0.12"];
+  edge [color="#64748b", fontname="Helvetica", fontsize=9];
+  start [label="START",shape=oval,fillcolor="#d6f5e5"];
+  input_guard [label="Input guard"];
+  agent [label="Agent / model turn"];
+  gate [label="Allowlist + turn limit"];
+  tools [label="ToolNode"];
+  screen [label="Output screening"];
+  fallback [label="Safe fallback",fillcolor="#ffe8d1"];
+  end [label="END",shape=oval,fillcolor="#d6f5e5"];
+  start -> input_guard; input_guard -> agent [label="pass"]; input_guard -> fallback [label="blocked"];
+  agent -> gate [label="tool calls"]; agent -> end [label="answer"]; agent -> fallback [label="error / blocked"];
+  gate -> tools [label="allowed"]; gate -> fallback [label="blocked / limit"];
+  tools -> screen; screen -> agent [label="clean",constraint=false]; screen -> fallback [label="suspicious"]; fallback -> end;
+}

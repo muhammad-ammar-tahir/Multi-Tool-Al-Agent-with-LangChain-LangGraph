@@ -1,0 +1,32 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n=document.createElement(tag); if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n; };
+let config=null, busy=false;
+async function api(path,options={}){
+  const response=await fetch(path,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});
+  if(!response.ok){ let detail;try{detail=(await response.json()).detail;}catch{} throw new Error(typeof detail==='string'?detail:`Request failed (${response.status}). Check server logs and dependencies.`); }
+  return response.headers.get('content-type')?.includes('application/json')?response.json():response.text();
+}
+function notice(text){$('notice').textContent=text;$('notice').classList.toggle('hidden',!text);}
+function statusTag(status){return el('span',`status ${status}`,status);}
+function renderTrace(target,result){target.replaceChildren();const stats=el('div','trace-stats');for(const [label,value] of [['Model turns',`${result.turns}/${result.max_turns}`],['Tool calls',result.trace.length],['Duration',`${result.duration_ms} ms`]]){const x=el('div');x.append(el('small',null,label),el('strong',null,value));stats.append(x);}target.append(stats,el('h4',null,'Safety events'));
+  result.events.forEach(event=>target.append(el('div','event',event)));target.append(el('h4',null,'Tool calls'));
+  if(!result.trace.length)target.append(el('p','event','No tool calls executed.'));
+  result.trace.forEach(item=>{const d=el('details','tool-call');const s=el('summary',null,item.name);s.append(statusTag(item.status));d.append(s,el('pre',null,JSON.stringify({arguments:item.arguments,result:item.result},null,2)));target.append(d);});
+}
+function bubble(role,text){$('messages').querySelector('.welcome')?.remove();const b=el('div',`bubble ${role}`);b.append(el('small',null,role==='user'?'You':'Relay'),el('div',null,text));$('messages').append(b);$('messages').scrollTop=$('messages').scrollHeight;return b;}
+async function send(text){if(busy||!text.trim())return;busy=true;$('send').disabled=true;notice('');bubble('user',text);const pending=bubble('assistant','Processing request…');$('traceState').textContent='RUNNING';try{const r=await api('/api/chat',{method:'POST',body:JSON.stringify({message:text})});pending.lastChild.textContent=r.answer;renderTrace($('trace'),r);$('traceState').textContent=r.status.toUpperCase();}catch(e){pending.lastChild.textContent=e.message;$('traceState').textContent='ERROR';$('trace').replaceChildren(el('p','event',e.message));notice(e.message);}finally{busy=false;$('send').disabled=false;$('messages').scrollTop=$('messages').scrollHeight;}}
+function renderWelcome(){const w=el('div','welcome');w.append(el('div','welcome-icon','✳'),el('h3',null,'Meet your support agent'),el('p',null,'Ask a question or choose a starting point.'));const q=el('div','quick');(config?.scenarios||[]).slice(0,4).forEach(s=>{const b=el('button',null,s.title);b.addEventListener('click',()=>send(s.question));q.append(b);});w.append(q);$('messages').replaceChildren(w);}
+function renderConfig(){ $('modelLabel').textContent=`${config.model.toUpperCase()} · connected`; $('metrics').replaceChildren();for(const [name,value,desc] of [['Allowlisted tools',config.tools.length,'Read-only capabilities'],['Sample tickets',config.records,'Synthetic records'],['Knowledge articles',config.documents,'Local source documents'],['Model turn cap',config.max_turns,'Bounded execution']]){const m=el('div','metric');m.append(el('p',null,name),el('strong',null,value),el('small',null,desc));$('metrics').append(m);}renderWelcome();
+  for(const t of config.tools){const card=el('div','panel scenario-card');card.append(el('h3',null,t.name),el('p',null,t.description),statusTag('allowed'));$('toolGrid').append(card);}
+  for(const s of config.scenarios){const card=el('div','panel scenario-card');card.append(el('h3',null,s.title),el('p',null,s.question),el('p',null,`Expected: ${s.expected}`));const b=el('button','primary','Run scenario ↗');b.addEventListener('click',()=>runDemo(s,b));card.append(b);$('scenarioGrid').append(card);}
+}
+async function runDemo(s,b){if(busy)return;busy=true;b.disabled=true;notice('');$('demoTitle').textContent=s.title;$('demoOutput').replaceChildren(el('p','event','Running…'));try{const r=await api(`/api/scenarios/${encodeURIComponent(s.id)}`,{method:'POST'});const answer=el('div','demo-answer',r.answer);renderTrace($('demoOutput'),r);$('demoOutput').prepend(answer,statusTag(r.status));}catch(e){notice(e.message);$('demoOutput').replaceChildren(el('p','event',e.message));}finally{busy=false;b.disabled=false;}}
+const titles={chat:'Agent chat',demos:'Safety lab',tools:'Tool registry',graph:'Workflow',records:'Sample records'};
+let recordsLoaded=false, graphLoaded=false;
+async function navigate(page){document.querySelectorAll('.page').forEach(n=>n.classList.toggle('hidden',n.id!==`page-${page}`));document.querySelectorAll('[data-page]').forEach(n=>{n.classList.toggle('active',n.dataset.page===page);if(n.dataset.page===page)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');});$('pageTitle').textContent=titles[page];try{if(page==='records'&&!recordsLoaded){const rows=await api('/api/records');$('recordRows').replaceChildren();rows.forEach(r=>{const tr=el('tr');for(const key of ['id','title','team','priority','status','elapsed_hours','asset_id'])tr.append(el('td',null,String(r[key])));$('recordRows').append(tr);});recordsLoaded=true;}if(page==='graph'&&!graphLoaded){$('graphSource').textContent=await api('/api/graph');graphLoaded=true;}}catch(e){notice(e.message);if(page==='graph')$('graphSource').textContent=e.message;}}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();if(busy)return;const text=$('message').value.trim();if(text){$('message').value='';send(text);}});
+$('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('chatForm').requestSubmit();}});
+$('clearChat').addEventListener('click',()=>{if(busy)return;renderWelcome();$('traceState').textContent='IDLE';$('trace').replaceChildren(el('p','empty','Tool calls and safety events appear here after a request.'));});
+(async()=>{try{config=await api('/api/config');renderConfig();}catch(e){$('modelLabel').textContent='Not connected';$('connectionDot').style.background='#df7858';notice(e.message);}})();

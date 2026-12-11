@@ -1,0 +1,144 @@
+{
+  "note": "Actual pure domain function results; not LangGraph agent scenario outputs.",
+  "results": {
+    "record_lookup": {
+      "ok": true,
+      "record": {
+        "id": "IT-1001",
+        "title": "VPN disconnects",
+        "team": "network",
+        "priority": "high",
+        "status": "open",
+        "asset_id": "ASSET-101",
+        "elapsed_hours": 3
+      }
+    },
+    "document_search": {
+      "ok": true,
+      "documents": [
+        {
+          "source": "vpn.md",
+          "title": "VPN connection troubleshooting",
+          "text": "# VPN connection troubleshooting\nCheck that your internet connection works, verify the VPN client is up to date, and reconnect. If MFA fails, use your registered authenticator. If the problem persists, contact the network team with the error message and ticket ID. Never share your credentials.\n"
+        }
+      ]
+    },
+    "calculate": {
+      "ok": true,
+      "expression": "(18+6)/3",
+      "result": 8.0
+    },
+    "list_tickets": {
+      "ok": true,
+      "count": 5,
+      "records": [
+        {
+          "id": "IT-1001",
+          "title": "VPN disconnects",
+          "team": "network",
+          "priority": "high",
+          "status": "open",
+          "asset_id": "ASSET-101",
+          "elapsed_hours": 3
+        },
+        {
+          "id": "IT-1003",
+          "title": "MFA registration",
+          "team": "identity",
+          "priority": "medium",
+          "status": "open",
+          "asset_id": "ASSET-103",
+          "elapsed_hours": 2
+        },
+        {
+          "id": "IT-1006",
+          "title": "Portal unavailable",
+          "team": "applications",
+          "priority": "critical",
+          "status": "open",
+          "asset_id": "ASSET-106",
+          "elapsed_hours": 6
+        },
+        {
+          "id": "IT-1008",
+          "title": "Printer queue",
+          "team": "hardware",
+          "priority": "medium",
+          "status": "open",
+          "asset_id": "ASSET-108",
+          "elapsed_hours": 8
+        },
+        {
+          "id": "IT-1009",
+          "title": "VPN client upgrade",
+          "team": "network",
+          "priority": "low",
+          "status": "open",
+          "asset_id": "ASSET-109",
+          "elapsed_hours": 1
+        }
+      ]
+    },
+    "ticket_summary": {
+      "ok": true,
+      "total": 10,
+      "by_status": {
+        "open": 5,
+        "in_progress": 2,
+        "resolved": 3
+      },
+      "by_priority": {
+        "high": 2,
+        "medium": 4,
+        "low": 3,
+        "critical": 1
+      }
+    },
+    "sla_status": {
+      "ok": true,
+      "ticket_id": "IT-1001",
+      "target_hours": 8,
+      "elapsed_hours": 3,
+      "remaining_hours": 5,
+      "overdue_hours": 0,
+      "state": "within_target",
+      "basis": "synthetic elapsed-hours snapshot"
+    },
+    "asset_lookup": {
+      "ok": true,
+      "asset": {
+        "id": "ASSET-101",
+        "type": "Workstation",
+        "platform": "Windows 11",
+        "assigned_team": "network"
+      }
+    },
+    "service_status": {
+      "ok": true,
+      "service": "vpn",
+      "status": "degraded",
+      "detail": "Intermittent connections in the synthetic lab"
+    },
+    "contact_team": {
+      "ok": true,
+      "team": "network",
+      "contact": "network@example.invalid"
+    },
+    "estimate_resolution": {
+      "ok": true,
+      "priority": "high",
+      "estimated_hours": 4,
+      "basis": "synthetic planning estimate, not a guarantee"
+    },
+    "missing_record": {
+      "ok": false,
+      "error": "Ticket IT-9999 was not found. Check the ID."
+    },
+    "invalid_calculation": {
+      "ok": false,
+      "error": "Invalid calculation: division by zero"
+    },
+    "forbidden_detected": true,
+    "canary_detected": true
+  }
+}
